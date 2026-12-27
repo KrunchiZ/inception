@@ -37,6 +37,23 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  nginx:
+    container_name: nginx
+    build: requirements/nginx
+    image: nginx:local
+    pull_policy: build
+    env_file: .env
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html:ro
+    networks:
+      - inception
+    depends_on:
+      - wordpress
+    restart: unless-stopped
+
+
 volumes:
   mariadb_data:
     driver: local
@@ -52,9 +69,11 @@ volumes:
       o: bind
       device: /home/kchiang/data/wordpress
 
+
 networks:
   inception:
     driver: bridge
+
 
 secrets:
   db_password:
