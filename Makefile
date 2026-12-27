@@ -26,4 +26,7 @@ fclean:
 
 re: fclean all
 
-.PHONY: all up down logs ps clean fclean re
+prune:
+	docker builder prune -af
+
+.PHONY: all up down logs ps clean fclean re prune
