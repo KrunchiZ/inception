@@ -67,6 +67,17 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  website:
+    container_name: website
+    build: requirements/bonus/website
+    image: website:local
+    pull_policy: build
+    ports:
+      - "8081:8081"
+    networks:
+      - inception
+    restart: unless-stopped
+
 
 volumes:
   mariadb_data:
