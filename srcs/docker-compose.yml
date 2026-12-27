@@ -37,7 +37,6 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-
 volumes:
   mariadb_data:
     driver: local
@@ -51,13 +50,11 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/yourlogin/data/wordpress
-
+      device: /home/kchiang/data/wordpress
 
 networks:
   inception:
     driver: bridge
-
 
 secrets:
   db_password:
