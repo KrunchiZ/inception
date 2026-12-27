@@ -94,6 +94,23 @@ services:
       - inception
     restart: unless-stopped
 
+  backup:
+    container_name: backup
+    build: requirements/bonus/backup
+    image: backup:local
+    pull_policy: build
+    env_file: .env
+    secrets:
+      - db_password
+    volumes:
+      - backup_data:/backups
+    networks:
+      - inception
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+
 
 volumes:
   mariadb_data:
@@ -109,6 +126,13 @@ volumes:
       type: none
       o: bind
       device: /home/kchiang/data/wordpress
+
+  backup_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/kchiang/data/backups
 
 
 networks:

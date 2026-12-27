@@ -5,7 +5,7 @@ COMPOSE := docker compose -f srcs/docker-compose.yml
 all: up
 
 up:
-	mkdir -p $(DATA)/mariadb $(DATA)/wordpress
+	mkdir -p $(DATA)/mariadb $(DATA)/wordpress $(DATA)/backups
 	$(COMPOSE) up --build -d
 
 down:
