@@ -95,7 +95,7 @@ make logs
 | Problem | What to do |
 |---|---|
 | `502 Bad Gateway` | WordPress may still be starting. Wait a minute, then check `docker logs wordpress`. |
-| The site cannot be found | Check that `/etc/hosts` contains `127.0.0.1 kchiang.42.fr`. |
+| The site cannot be found | Check that `/etc/hosts` contains a line pairing 127.x.x.x network with `kchiang.42.fr`. |
 | A service keeps restarting | Run `docker logs <service>` and look for the error. |
 
 ## Backups
