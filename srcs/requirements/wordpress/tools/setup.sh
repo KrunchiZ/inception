@@ -22,6 +22,8 @@ if ! wp core is-installed --allow-root; then
         --admin_user="$WP_ADMIN_USER" --admin_email="$WP_ADMIN_EMAIL" \
         --admin_password="$WP_ADMIN_PASSWORD"
 fi
+wp option update home "$SITE_URL" --allow-root
+wp option update siteurl "$SITE_URL" --allow-root
 
 if ! wp user get "$WP_USER" --allow-root > /dev/null 2>&1; then
     wp user create "$WP_USER" "$WP_USER_EMAIL" --allow-root \

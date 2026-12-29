@@ -12,5 +12,5 @@ COPY conf/default.conf /etc/nginx/default.conf.template
 COPY tools/setup.sh /usr/local/bin/setup.sh
 RUN chmod +x /usr/local/bin/setup.sh
 
-EXPOSE 443
+EXPOSE 8443
 ENTRYPOINT ["/usr/local/bin/setup.sh"]
