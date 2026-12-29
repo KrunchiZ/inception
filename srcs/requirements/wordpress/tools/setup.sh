@@ -14,6 +14,7 @@ if [ ! -f wp-config.php ]; then
         --dbname="$MYSQL_DATABASE" --dbuser="$MYSQL_USER" \
         --dbpass="$DB_PASSWORD" --dbhost=mariadb:3306
 fi
+wp config set DB_HOST mariadb:3306 --allow-root
 
 if ! wp core is-installed --allow-root; then
     wp core install --allow-root --skip-email \
